@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@500;700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --font-body: "Space Grotesk", sans-serif;
+  --font-display: "Sora", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(145deg, rgba(12, 18, 35, 0.72), rgba(3, 6, 14, 0.5));
+  backdrop-filter: blur(10px);
+}
+
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 0 12px rgba(173, 220, 255, 0.8);
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.animate-reveal {
+  animation: revealUp 700ms ease both;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  gap: 2.5rem;
+  animation: marquee 16s linear infinite;
+}
+
+.marquee-item {
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a5f3fc;
+  font-size: 0.8rem;
+}
+
+.stock-alert {
+  animation: stockBlink 900ms steps(2, end) infinite;
+}
+
+.product-card {
+  animation: productRise 620ms ease both;
+}
+
+.product-image-zoom img {
+  transition: transform 420ms ease;
+}
+
+.product-image-zoom:hover img {
+  transform: scale(1.08);
+}
+
+.modal-card {
+  animation: modalPop 260ms ease both;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes stockBlink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(251, 113, 133, 0);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 18px rgba(251, 113, 133, 0.55);
+  }
+}
+
+@keyframes productRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
